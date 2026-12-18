@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bora fazer as pazes? 🤝</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,500&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg1:#fff4e6;--bg2:#ffe3ec;--ink:#3b2a35;--accent:#e8577e;--gold:#f4a93b;--soft:#fffaf5}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));min-height:100vh;overflow-x:hidden;line-height:1.6}
+  .hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .hearts span{position:absolute;bottom:-40px;font-size:22px;opacity:.55;animation:sobe linear infinite}
+  @keyframes sobe{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+  main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:56px 20px 80px}
+  header{text-align:center;margin-bottom:46px}
+  .tag{display:inline-block;background:#fff;border-radius:99px;padding:6px 16px;font-weight:700;font-size:.85rem;color:var(--accent);box-shadow:0 4px 14px #e8577e22;margin-bottom:18px}
+  h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(2.3rem,7vw,4.3rem);line-height:1.05;letter-spacing:-.02em}
+  h1 em{font-style:italic;font-weight:500;color:var(--accent)}
+  header p{max-width:600px;margin:18px auto 0;font-size:1.12rem;opacity:.85}
+  .trio{display:flex;justify-content:center;align-items:center;gap:0;flex-wrap:wrap;margin:10px 0 60px}
+  .amigo{text-align:center;width:230px;margin:10px}
+  .foto{width:190px;height:190px;border-radius:50%;margin:0 auto 14px;border:7px solid #fff;box-shadow:0 14px 34px #3b2a3526;background-size:cover;background-position:center;transition:transform .4s}
+  .amigo:hover .foto{transform:scale(1.06) rotate(-3deg)}
+  .amigo h3{font-family:Fraunces,serif;font-size:1.45rem}
+  .amigo small{display:block;opacity:.7;font-size:.92rem}
+  .elo{font-size:2.2rem;animation:pulsa 1.6s ease-in-out infinite}
+  @keyframes pulsa{50%{transform:scale(1.25)}}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-bottom:60px}
+  .card{background:var(--soft);border-radius:22px;padding:26px;box-shadow:0 10px 30px #3b2a3514}
+  .card .ic{font-size:1.9rem}
+  .card h4{font-family:Fraunces,serif;font-size:1.25rem;margin:8px 0 6px}
+  blockquote{text-align:center;font-family:Fraunces,serif;font-style:italic;font-size:clamp(1.3rem,3.4vw,1.9rem);max-width:720px;margin:0 auto 14px;line-height:1.35}
+  cite{display:block;text-align:center;opacity:.65;font-style:normal;margin-bottom:64px}
+  .final{background:#fff;border-radius:28px;padding:40px 26px;text-align:center;box-shadow:0 18px 50px #e8577e26}
+  .final h2{font-family:Fraunces,serif;font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:10px}
+  .final p{max-width:560px;margin:0 auto 26px}
+  button{font:700 1.08rem Nunito,sans-serif;border:0;border-radius:99px;padding:15px 30px;background:linear-gradient(135deg,var(--accent),var(--gold));color:#fff;cursor:pointer;box-shadow:0 10px 24px #e8577e55;transition:transform .2s}
+  button:hover{transform:translateY(-2px) scale(1.03)}
+  #ok{display:none;margin-top:24px;font-size:1.25rem;font-weight:700;color:var(--accent)}
+  footer{text-align:center;margin-top:44px;opacity:.6;font-size:.9rem}
+  @media (max-width:640px){.elo{display:none}.foto{width:160px;height:160px}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<main>
+  <header>
+    <span class="tag">uma mensagem com carinho 💛</span>
+    <h1>Bora fazer <em>as pazes?</em></h1>
+    <p>Guilherme, Pedro Lucas e Gabriel: confusão passa. Amizade boa fica. Essa página é só pra lembrar vocês disso.</p>
+  </header>
+
+  <section class="trio">
+    <div class="amigo"><div class="foto" style="background-image:url(guilherme.jpg)"></div><h3>Guilherme</h3><small>o que explica tudo gesticulando</small></div>
+    <div class="elo">🤝</div>
+    <div class="amigo"><div class="foto" style="background-image:url(pedro-lucas-rego.jpg)"></div><h3>Pedro Lucas</h3><small>olhar de quem já perdoou (quase)</small></div>
+    <div class="elo">🤝</div>
+    <div class="amigo"><div class="foto" style="background-image:url(gabriel-dourado.jpg)"></div><h3>Gabriel</h3><small>pensativo… sentindo saudade</small></div>
+  </section>
+
+  <section class="cards">
+    <div class="card"><div class="ic">🌱</div><h4>Amizade é escolha</h4><p>Ninguém é obrigado a ficar. Vocês ficaram juntos até aqui porque quiseram. Isso vale mais que qualquer briga.</p></div>
+    <div class="card"><div class="ic">🧩</div><h4>Cada um completa o outro</h4><p>Três jeitos diferentes de ver o mundo. É justamente isso que deixa o grupo tão bom. Sem um, o quebra-cabeça fica torto.</p></div>
+    <div class="card"><div class="ic">🕊️</div><h4>Perdoar é coisa de forte</h4><p>Dar o primeiro passo não é perder a discussão. É mostrar que a amizade importa mais que ter razão.</p></div>
+    <div class="card"><div class="ic">📸</div><h4>As memórias esperam vocês</h4><p>Tem muita história boa pra contar e mais ainda pra viver. Não deixa uma confusão roubar o que vem pela frente.</p></div>
+  </section>
+
+  <blockquote>“Um amigo fiel é uma proteção poderosa: quem o encontrou, encontrou um tesouro.”</blockquote>
+  <cite>Eclesiástico 6,14</cite>
+
+  <section class="final">
+    <h2>Então, que tal um abraço?</h2>
+    <p>Uma mensagem, um café, uma resenha. Qualquer coisa serve. O importante é voltar a ser o trio de sempre.</p>
+    <button id="btn">Fazer as pazes 🤗</button>
+    <div id="ok">Paz selada! Agora é só marcar aquele encontro 🎉</div>
+  </section>
+
+  <footer>Feito com carinho por um amigo que quer ver vocês juntos de novo.</footer>
+</main>
+<script>
+  const h=document.getElementById('hearts'),em=['💛','🧡','💖','✨','🤍'];
+  function solta(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent=em[Math.random()*em.length|0];s.style.left=Math.random()*100+'vw';s.style.fontSize=(14+Math.random()*22)+'px';s.style.animationDuration=(7+Math.random()*8)+'s';s.style.animationDelay=(Math.random()*6)+'s';h.appendChild(s);setTimeout(()=>s.remove(),22000)}}
+  solta(26);setInterval(()=>solta(4),3000);
+  document.getElementById('btn').onclick=function(){this.style.display='none';document.getElementById('ok').style.display='block';
+    for(let i=0;i<40;i++){const s=document.createElement('span');s.textContent=em[i%em.length];s.style.left=Math.random()*100+'vw';s.style.fontSize=(18+Math.random()*26)+'px';s.style.animationDuration=(3+Math.random()*3)+'s';h.appendChild(s);setTimeout(()=>s.remove(),7000)}};
+</script>
+</body>
+</html>
