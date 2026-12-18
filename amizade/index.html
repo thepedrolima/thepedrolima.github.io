@@ -104,7 +104,7 @@
     <div id="ok">Paz selada! Agora é só marcar aquele encontro 🎉</div>
   </section>
 
-  <footer>Feito com carinho por um amigo que quer ver vocês juntos de novo.<br><small>Músicas: "Carefree", "Fluffing a Duck", "Ishikari Lore", "Monkeys Spinning Monkeys" e "Life of Riley", de Kevin MacLeod (incompetech.com), licença CC BY 4.0</small></footer>
+  <footer>Feito com carinho por um amigo que quer ver vocês juntos de novo.<br><small>Músicas (títulos originais): "Carefree", "Fluffing a Duck", "Ishikari Lore", "Monkeys Spinning Monkeys" e "Life of Riley", de Kevin MacLeod (incompetech.com), licença CC BY 4.0</small></footer>
 </main>
 <script>
   const h=document.getElementById('hearts'),em=['💛','🧡','💖','✨','🤍','🐱','🐾','🌸','🌼','🧸','🦋','🍀','🌈','⭐','🐻','🐰','🍭','🎈','🫶','🤗','🐣','🌷','💌','🍓'];
@@ -114,11 +114,11 @@
   document.getElementById('btn').onclick=function(){this.style.display='none';document.getElementById('ok').style.display='block';
     for(let i=0;i<120;i++){const s=document.createElement('span');s.textContent=em[Math.random()*em.length|0];s.style.left=Math.random()*100+'vw';s.style.fontSize=(18+Math.random()*26)+'px';s.style.animationDuration=(3+Math.random()*3)+'s';h.appendChild(s);setTimeout(()=>s.remove(),7000)}};
   const faixas=[
-    {f:'1-carefree.mp3',t:'Carefree',e:'🌤️',d:'3:25'},
-    {f:'2-fluffing-a-duck.mp3',t:'Fluffing a Duck',e:'🐥',d:'1:07'},
-    {f:'3-ishikari-lore.mp3',t:'Ishikari Lore',e:'🌸',d:'2:44',j:1},
-    {f:'4-monkeys-spinning-monkeys.mp3',t:'Monkeys Spinning Monkeys',e:'🐒',d:'2:05'},
-    {f:'5-life-of-riley.mp3',t:'Life of Riley',e:'🌈',d:'3:55'}];
+    {f:'1-carefree.mp3',t:'Guilherme explicando a briga com as mãos (versão estendida)',e:'🌤️',d:'3:25'},
+    {f:'2-fluffing-a-duck.mp3',t:'Pedro Lucas não tomou partido, tomou sachê',e:'🐥',d:'1:07'},
+    {f:'3-ishikari-lore.mp3',t:'Samurai Gabriel guarda a katana do rancor',e:'🌸',d:'2:44',j:1},
+    {f:'4-monkeys-spinning-monkeys.mp3',t:'Três macacos discutindo quem começou',e:'🐒',d:'2:05'},
+    {f:'5-life-of-riley.mp3',t:'Dividindo a pizza como se nada tivesse acontecido',e:'🌈',d:'3:55'}];
   const a=document.getElementById('musica'),b=document.getElementById('som'),d=document.getElementById('dica'),ol=document.getElementById('faixas'),ag=document.getElementById('agora'),pl=document.getElementById('player');
   a.volume=.6;let cur=0;
   faixas.forEach((x,k)=>{const li=document.createElement('li');li.innerHTML=`<span>${x.e}</span><span>${x.t}${x.j?' <small style="margin:0;opacity:.8">🇯🇵</small>':''}</span><small>${x.d}</small>`;li.onclick=()=>{tocar(k)};ol.appendChild(li)});
