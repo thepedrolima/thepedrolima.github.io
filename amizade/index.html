@@ -40,16 +40,38 @@
   button{font:700 1.08rem Nunito,sans-serif;border:0;border-radius:99px;padding:15px 30px;background:linear-gradient(135deg,var(--accent),var(--gold));color:#fff;cursor:pointer;box-shadow:0 10px 24px #e8577e55;transition:transform .2s}
   button:hover{transform:translateY(-2px) scale(1.03)}
   #ok{display:none;margin-top:24px;font-size:1.25rem;font-weight:700;color:var(--accent)}
-  #som{position:fixed;right:18px;bottom:18px;z-index:5;width:56px;height:56px;padding:0;font-size:1.5rem;border-radius:50%}
-  #dica{position:fixed;right:84px;bottom:30px;z-index:5;background:#fff;border-radius:99px;padding:6px 14px;font-weight:700;font-size:.85rem;color:var(--accent);box-shadow:0 4px 14px #e8577e33}
+  body{transition:background .8s}
+  body.jp{background:linear-gradient(160deg,#fff0f5,#ffd6e5 60%,#f9e9d2)}
+  body.jp h1 em::after{content:" 🌸"}
+  #player{position:fixed;right:16px;bottom:16px;z-index:6;background:#fffffff0;backdrop-filter:blur(6px);border-radius:22px;padding:10px 12px;box-shadow:0 12px 34px #e8577e40;max-width:290px}
+  #ctl{display:flex;gap:8px;justify-content:center}
+  #ctl button{width:46px;height:46px;padding:0;font-size:1.15rem;border-radius:50%}
+  #agora{text-align:center;font-size:.8rem;font-weight:700;margin-top:6px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #lista{display:none;margin-bottom:10px}
+  #player.aberto #lista{display:block}
+  .lt{font-family:Fraunces,serif;font-weight:800;margin-bottom:6px;text-align:center}
+  #faixas{list-style:none}
+  #faixas li{padding:8px 10px;border-radius:12px;cursor:pointer;font-size:.92rem;display:flex;gap:8px;align-items:center}
+  #faixas li:hover{background:#ffe3ec}
+  #faixas li.on{background:linear-gradient(135deg,#e8577e22,#f4a93b33);font-weight:700}
+  #faixas li small{opacity:.6;margin-left:auto;font-size:.75rem}
+  #dica{position:fixed;right:20px;bottom:142px;z-index:5;background:#fff;border-radius:99px;padding:6px 14px;font-weight:700;font-size:.85rem;color:var(--accent);box-shadow:0 4px 14px #e8577e33}
   footer{text-align:center;margin-top:44px;opacity:.6;font-size:.9rem}
   @media (max-width:640px){.elo{display:none}.foto{width:160px;height:160px}}
 </style>
 </head>
 <body>
 <div class="hearts" id="hearts"></div>
-<audio id="musica" src="musica.mp3" loop preload="auto"></audio>
-<button id="som" aria-label="Música">🔇</button><span id="dica">toque pra ouvir 🎵</span>
+<audio id="musica" preload="auto"></audio>
+<span id="dica">toque pra ouvir 🎵</span>
+<div id="player">
+  <div id="lista">
+    <div class="lt">🎶 Playlist da amizade</div>
+    <ol id="faixas"></ol>
+  </div>
+  <div id="ctl"><button id="ant" aria-label="Anterior">⏮</button><button id="som" aria-label="Tocar/pausar">▶️</button><button id="prox" aria-label="Próxima">⏭</button><button id="abre" aria-label="Playlist">🎶</button></div>
+  <div id="agora">—</div>
+</div>
 <main>
   <header>
     <span class="tag">uma mensagem com carinho 💛</span>
@@ -82,22 +104,39 @@
     <div id="ok">Paz selada! Agora é só marcar aquele encontro 🎉</div>
   </section>
 
-  <footer>Feito com carinho por um amigo que quer ver vocês juntos de novo.<br><small>Música: "Carefree", Kevin MacLeod (incompetech.com), licença CC BY 4.0</small></footer>
+  <footer>Feito com carinho por um amigo que quer ver vocês juntos de novo.<br><small>Músicas: "Carefree", "Fluffing a Duck", "Ishikari Lore", "Monkeys Spinning Monkeys" e "Life of Riley", de Kevin MacLeod (incompetech.com), licença CC BY 4.0</small></footer>
 </main>
 <script>
   const h=document.getElementById('hearts'),em=['💛','🧡','💖','✨','🤍','🐱','🐾','🌸','🌼','🧸','🦋','🍀','🌈','⭐','🐻','🐰','🍭','🎈','🫶','🤗','🐣','🌷','💌','🍓'];
-  function solta(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent=em[Math.random()*em.length|0];s.style.left=Math.random()*100+'vw';s.style.fontSize=(14+Math.random()*22)+'px';s.style.animationDuration=(7+Math.random()*8)+'s';s.style.animationDelay=(Math.random()*6)+'s';h.appendChild(s);setTimeout(()=>s.remove(),22000)}}
+  const jp=['🌸','🌸','🌸','🎏','🍡','🍙','⛩️','🎐','🐱','🍵','🗻','🏮'];
+  function solta(n){for(let i=0;i<n;i++){const s=document.createElement('span');const L=document.body.classList.contains('jp')?jp:em;s.textContent=L[Math.random()*L.length|0];s.style.left=Math.random()*100+'vw';s.style.fontSize=(14+Math.random()*22)+'px';s.style.animationDuration=(7+Math.random()*8)+'s';s.style.animationDelay=(Math.random()*6)+'s';h.appendChild(s);setTimeout(()=>s.remove(),22000)}}
   solta(60);setInterval(()=>solta(10),1500);
   document.getElementById('btn').onclick=function(){this.style.display='none';document.getElementById('ok').style.display='block';
     for(let i=0;i<120;i++){const s=document.createElement('span');s.textContent=em[Math.random()*em.length|0];s.style.left=Math.random()*100+'vw';s.style.fontSize=(18+Math.random()*26)+'px';s.style.animationDuration=(3+Math.random()*3)+'s';h.appendChild(s);setTimeout(()=>s.remove(),7000)}};
-  const a=document.getElementById('musica'),b=document.getElementById('som'),d=document.getElementById('dica');a.volume=.6;
-  function liga(){a.play().then(()=>{b.textContent='🎵';d.style.display='none'}).catch(()=>{})}
-  function desliga(){a.pause();b.textContent='🔇'}
-  liga();
-  let mexeu=false;const evs=['click','touchstart','keydown','scroll'];
-  function primeira(e){if(mexeu||e.target===b)return;mexeu=true;evs.forEach(ev=>document.removeEventListener(ev,primeira));if(a.paused)liga()}
-  evs.forEach(ev=>document.addEventListener(ev,primeira,{passive:true}));
+  const faixas=[
+    {f:'1-carefree.mp3',t:'Carefree',e:'🌤️',d:'3:25'},
+    {f:'2-fluffing-a-duck.mp3',t:'Fluffing a Duck',e:'🐥',d:'1:07'},
+    {f:'3-ishikari-lore.mp3',t:'Ishikari Lore',e:'🌸',d:'2:44',j:1},
+    {f:'4-monkeys-spinning-monkeys.mp3',t:'Monkeys Spinning Monkeys',e:'🐒',d:'2:05'},
+    {f:'5-life-of-riley.mp3',t:'Life of Riley',e:'🌈',d:'3:55'}];
+  const a=document.getElementById('musica'),b=document.getElementById('som'),d=document.getElementById('dica'),ol=document.getElementById('faixas'),ag=document.getElementById('agora'),pl=document.getElementById('player');
+  a.volume=.6;let cur=0;
+  faixas.forEach((x,k)=>{const li=document.createElement('li');li.innerHTML=`<span>${x.e}</span><span>${x.t}${x.j?' <small style="margin:0;opacity:.8">🇯🇵</small>':''}</span><small>${x.d}</small>`;li.onclick=()=>{tocar(k)};ol.appendChild(li)});
+  function marca(){[...ol.children].forEach((li,k)=>li.classList.toggle('on',k===cur));ag.textContent=faixas[cur].e+' '+faixas[cur].t}
+  function carrega(k){cur=(k+faixas.length)%faixas.length;a.src='musicas/'+faixas[cur].f;marca();
+    if(faixas[cur].j){document.body.classList.add('jp')}else{document.body.classList.remove('jp')}}
+  function liga(){a.play().then(()=>{b.textContent='⏸';d.style.display='none'}).catch(()=>{})}
+  function desliga(){a.pause();b.textContent='▶️'}
+  function tocar(k){carrega(k);liga()}
+  carrega(0);liga();
+  a.onended=()=>tocar(cur+1);
   b.onclick=()=>a.paused?liga():desliga();
+  document.getElementById('prox').onclick=()=>tocar(cur+1);
+  document.getElementById('ant').onclick=()=>tocar(cur-1);
+  document.getElementById('abre').onclick=()=>pl.classList.toggle('aberto');
+  let mexeu=false;const evs=['click','touchstart','keydown','scroll'];
+  function primeira(e){if(mexeu||pl.contains(e.target))return;mexeu=true;evs.forEach(ev=>document.removeEventListener(ev,primeira));if(a.paused)liga()}
+  evs.forEach(ev=>document.addEventListener(ev,primeira,{passive:true}));
 </script>
 </body>
 </html>
