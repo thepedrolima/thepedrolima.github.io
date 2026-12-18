@@ -94,7 +94,9 @@
   function liga(){a.play().then(()=>{b.textContent='🎵';d.style.display='none'}).catch(()=>{})}
   function desliga(){a.pause();b.textContent='🔇'}
   liga();
-  ['click','touchstart','keydown','scroll'].forEach(ev=>document.addEventListener(ev,function f(e){if(e.target===b)return;if(a.paused)liga();document.removeEventListener(ev,f)},{once:false,passive:true}));
+  let mexeu=false;const evs=['click','touchstart','keydown','scroll'];
+  function primeira(e){if(mexeu||e.target===b)return;mexeu=true;evs.forEach(ev=>document.removeEventListener(ev,primeira));if(a.paused)liga()}
+  evs.forEach(ev=>document.addEventListener(ev,primeira,{passive:true}));
   b.onclick=()=>a.paused?liga():desliga();
 </script>
 </body>
